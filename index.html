@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alejandro Potter — Despachante de Aduana, Comercio Exterior y Cargas Internacionales</title>
+  <meta name="description" content="Más de 20 años acompañando operaciones de importación y exportación en Argentina. Despachos de aduana, cargas internacionales, seguros, terceros organismos y asesoría en Comex.">
+  <meta property="og:title" content="Alejandro Potter — Soluciones Integrales en Comercio Exterior">
+  <meta property="og:description" content="Despachante de Aduana, Asesor en Comercio Exterior y Agente de Cargas Internacional. Empresas, PyMEs y nuevos importadores.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.alejandropotter.com.ar/">
+  <link rel="icon" type="image/png" href="assets/img/logo-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- 1. BARRA SUPERIOR DIARIA: TIPO DE CAMBIO ADUANERO (CDA) -->
+  <div class="tc-bar">
+    <div class="container tc-bar__inner">
+      <div class="tc-bar__data">
+        <span class="tc-bar__badge"><span class="tc-pulse"></span> Dólar Aduana (CDA)</span>
+        <span class="tc-bar__values">
+          Compra <strong data-tc-compra>$1.620,00</strong>
+          <span class="tc-bar__sep">|</span>
+          Venta <strong data-tc-venta>$1.629,00</strong>
+        </span>
+        <span class="tc-bar__date">· Actualizado <span data-tc-fecha>14/12</span></span>
+      </div>
+      <div class="tc-bar__right">
+        <a href="herramientas.html#tipo-cambio" class="tc-bar__link">Orientador Comex y T/C →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER STICKY -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header__inner">
+      <a href="index.html" class="brand" aria-label="Alejandro Potter Comercio Exterior - Inicio">
+        <div class="brand__mark">
+          <img src="assets/img/logo-mark.png" alt="Logo Alejandro Potter">
+        </div>
+        <div class="brand__text">
+          <span class="brand__name">Alejandro Potter</span>
+          <span class="brand__sub">Comercio Exterior</span>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="Navegación principal">
+        <ul class="nav__list">
+          <li><a href="#inicio" class="nav__link is-active">Inicio</a></li>
+          <li><a href="#sobre-mi" class="nav__link">Sobre mí</a></li>
+          <li><a href="#servicios" class="nav__link">Servicios</a></li>
+          <li><a href="herramientas.html" class="nav__link">Herramientas</a></li>
+          <li><a href="novedades.html" class="nav__link">Novedades</a></li>
+          <li><a href="#contacto" class="nav__link">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <a href="#contacto" class="btn btn--primary btn--sm btn--hide-mobile">Cotizar operación</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MENÚ MÓVIL -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <ul class="mobile-drawer__list">
+      <li><a href="#inicio" class="mobile-drawer__link">Inicio</a></li>
+      <li><a href="#sobre-mi" class="mobile-drawer__link">Sobre mí</a></li>
+      <li><a href="#servicios" class="mobile-drawer__link">Servicios</a></li>
+      <li><a href="herramientas.html" class="mobile-drawer__link">Herramientas y T/C</a></li>
+      <li><a href="novedades.html" class="mobile-drawer__link">Novedades</a></li>
+      <li><a href="#contacto" class="mobile-drawer__link">Contacto</a></li>
+    </ul>
+    <div class="mobile-drawer__actions">
+      <a href="#contacto" class="btn btn--primary">Cotizar operación</a>
+      <a href="https://wa.me/5491139455931?text=Hola%20Alejandro%2C%20te%20consulto%20desde%20tu%20web%20por%20una%20operaci%C3%B3n%20de%20comercio%20exterior." target="_blank" rel="noopener" class="btn btn--whatsapp">Consultar por WhatsApp</a>
+    </div>
+  </div>
+
+  <!-- 2. PORTADA CON VIDEO AÉREO + 4 FRASES ROTATIVAS -->
+  <section class="hero" id="inicio">
+    <div class="hero__media" aria-hidden="true">
+      <img src="assets/img/hero-port.jpg" alt="" class="hero__poster">
+      <video class="hero__video" id="heroVideo" autoplay muted loop playsinline poster="assets/img/hero-port.jpg">
+        <source src="https://assets.mixkit.co/videos/36337/36337-720.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero__overlay" aria-hidden="true"></div>
+
+    <div class="container hero__content">
+      <span class="hero__tag">Despachante de Aduana · Asesor en Comercio Exterior · Agente de Cargas</span>
+
+      <div class="hero__rotator" aria-live="polite">
+        <h1 class="hero__slide is-active">Soluciones integrales en <span>Comercio Exterior.</span></h1>
+        <p class="hero__slide">¿Querés importar o exportar? Te acompaño en <span>cada etapa.</span></p>
+        <p class="hero__slide">Aduana, cargas internacionales y asesoría <span>a tu medida.</span></p>
+        <p class="hero__slide">Más de 20 años haciendo simple lo complejo <span>en Aduana.</span></p>
+      </div>
+
+      <div class="hero__dots" role="tablist" aria-label="Frases destacadas">
+        <button type="button" class="hero__dot is-active" aria-label="Frase 1"></button>
+        <button type="button" class="hero__dot" aria-label="Frase 2"></button>
+        <button type="button" class="hero__dot" aria-label="Frase 3"></button>
+        <button type="button" class="hero__dot" aria-label="Frase 4"></button>
+      </div>
+
+      <p class="hero__lead">
+        Acompaño a grandes empresas, PyMEs, unipersonales y particulares en cada operación de importación y exportación, optimizando tiempos, costos y cumplimiento normativo.
+      </p>
+
+      <div class="hero__ctas">
+        <a href="#contacto" class="btn btn--primary btn--lg">
+          Cotizar mi operación
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a href="https://wa.me/5491139455931?text=Hola%20Alejandro%2C%20te%20consulto%20desde%20tu%20web%20por%20una%20operaci%C3%B3n%20de%20comercio%20exterior." target="_blank" rel="noopener" class="btn btn--ghost-light btn--lg">
+          Consultar por WhatsApp
+        </a>
+      </div>
+
+      <div class="hero__trust">
+        <span class="hero__trust-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          +20 años de trayectoria en Aduana
+        </span>
+        <span class="hero__trust-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Empresas, PyMEs y nuevos importadores
+        </span>
+        <span class="hero__trust-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          CABA · Ezeiza · Temperley
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SOBRE MÍ (CON ESPACIO PARA FOTO + 3 CREDENCIALES FUSIONADAS) -->
+  <section class="section" id="sobre-mi">
+    <div class="container about-grid">
+      <div class="reveal">
+        <div class="portrait-card portrait-card--photo">
+          <img src="assets/img/alejandro-potter.jpg" alt="Alejandro Potter — Despachante de Aduana y Asesor en Comercio Exterior" class="portrait-card__img">
+          <div class="portrait-card__badge">
+            <div>
+              <strong>Alejandro Potter</strong>
+              <span>Despachante de Aduana · Comex · Cargas</span>
+            </div>
+            <span style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;color:var(--blue-600);background:var(--blue-50);padding:5px 9px;border-radius:6px;">+20 AÑOS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about__copy reveal">
+        <span class="eyebrow">Sobre mí</span>
+        <h2 class="section-title">Más de 20 años acompañando operaciones de comercio exterior</h2>
+        <p>
+          Soy <strong>Alejandro Potter</strong>, Despachante de Aduana, Asesor en Comercio Exterior y Agente de Cargas Internacional.
+        </p>
+        <p>
+          Hace más de dos décadas trabajo junto a grandes empresas, PyMEs, unipersonales y personas que dan sus primeros pasos en la importación o exportación, buscando siempre <strong>previsibilidad, costos claros y respaldo técnico real</strong>.
+        </p>
+        <p>
+          Mi forma de trabajar es directa y transparente: analizo tu operación antes de que muevas un dólar, coordino cada instancia aduanera y logística junto a mi equipo y red de trabajo, y te explico cada paso en lenguaje claro para evitar demoras y sorpresas.
+        </p>
+
+        <div class="stats-inline">
+          <div class="stat-box">
+            <div class="stat-box__num">+20 años</div>
+            <div class="stat-box__label">Trayectoria continua y clientes que confían hace más de dos décadas.</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box__num">Gestión 360°</div>
+            <div class="stat-box__label">Aduana, fletes internacionales, seguros y terceros organismos.</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box__num">3 Puntos</div>
+            <div class="stat-box__label">Presencia operativa en CABA, Ezeiza y Temperley.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SERVICIOS INTEGRALES (6 TARJETAS CON FOTO + DETALLE DESPLEGABLE) -->
+  <section class="section section--alt" id="servicios">
+    <div class="container">
+      <div class="section-head section-head--split reveal">
+        <div>
+          <span class="eyebrow">Servicios Integrales</span>
+          <h2 class="section-title">Cobertura completa de punta a punta</h2>
+          <p class="section-subtitle">Desde la clasificación arancelaria y el costeo previo hasta la liberación de tu mercadería y entrega final en tu depósito.</p>
+        </div>
+        <a href="#contacto" class="btn btn--outline">Pedir presupuesto a medida →</a>
+      </div>
+
+      <div class="services-grid">
+
+        <!-- 01 GESTIÓN ADUANERA -->
+        <article class="service-card reveal">
+          <div class="service-card__media">
+            <img src="assets/img/svc-aduana.jpg" alt="Terminal portuaria y gestión aduanera" loading="lazy">
+            <span class="service-card__num">01</span>
+            <div class="service-card__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+          </div>
+          <div class="service-card__body">
+            <h3 class="service-card__title">Gestión Aduanera (Importación y Exportación)</h3>
+            <p class="service-card__summary">Despachos generales y especiales, clasificación arancelaria (NCM), ingeniería de costos y gestión integral ante Aduana / ARCA.</p>
+            <div class="service-card__details">
+              <ul class="service-card__list">
+                <li>Despachos de importación y exportación (regímenes generales y especiales).</li>
+                <li>Operaciones en Zona Franca La Plata y logística en Zona Primaria.</li>
+                <li>Régimen Courier comercial y pequeños envíos.</li>
+                <li>Clasificación arancelaria (NCM) e ingeniería de costos previa.</li>
+                <li>Inscripción de importadores y exportadores.</li>
+                <li>Certificados de origen, reintegros y proyectos de exportación.</li>
+              </ul>
+            </div>
+            <button type="button" class="service-card__toggle" aria-expanded="false">
+              <span>Ver detalle de servicios</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- 02 CARGAS INTERNACIONALES -->
+        <article class="service-card reveal">
+          <div class="service-card__media">
+            <img src="assets/img/svc-cargas.jpg" alt="Transporte aéreo y marítimo de cargas internacionales" loading="lazy">
+            <span class="service-card__num">02</span>
+            <div class="service-card__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+          </div>
+          <div class="service-card__body">
+            <h3 class="service-card__title">Transporte y Cargas Internacionales</h3>
+            <p class="service-card__summary">Coordinación puerta a puerta de fletes marítimos, aéreos, terrestres y fluviales adaptados al volumen y urgencia de tu mercadería.</p>
+            <div class="service-card__details">
+              <ul class="service-card__list">
+                <li>Fletes marítimos en contenedor completo (FCL) y carga consolidada (LCL).</li>
+                <li>Transporte aéreo internacional para mercadería urgente o de alto valor.</li>
+                <li>Transporte terrestre internacional (Mercosur y países limítrofes).</li>
+                <li>Transporte fluvial en barcazas, cargas proyecto, Ro-Ro y graneles.</li>
+                <li>Almacenaje y embalaje especializado en origen y destino.</li>
+              </ul>
+            </div>
+            <button type="button" class="service-card__toggle" aria-expanded="false">
+              <span>Ver detalle de servicios</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- 03 SEGUROS INTERNACIONALES -->
+        <article class="service-card reveal">
+          <div class="service-card__media">
+            <img src="assets/img/svc-seguros.jpg" alt="Precinto y seguridad de carga internacional" loading="lazy">
+            <span class="service-card__num">03</span>
+            <div class="service-card__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+          </div>
+          <div class="service-card__body">
+            <h3 class="service-card__title">Seguros Internacionales de Mercaderías</h3>
+            <p class="service-card__summary">Protección integral de tu capital desde la fábrica en origen hasta la descarga final, evitando riesgos imprevistos en tránsito.</p>
+            <div class="service-card__details">
+              <ul class="service-card__list">
+                <li>Cobertura internacional Todo Riesgo puerta a puerta (marítimo, aéreo y terrestre).</li>
+                <li>Pólizas puntuales por viaje para importaciones o exportaciones esporádicas.</li>
+                <li>Pólizas abiertas / flotantes para empresas con flujo mensual frecuente.</li>
+                <li>Asesoramiento en cláusulas de cobertura e Incoterms.</li>
+              </ul>
+            </div>
+            <button type="button" class="service-card__toggle" aria-expanded="false">
+              <span>Ver detalle de servicios</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- 04 ASESORÍA INTEGRAL -->
+        <article class="service-card reveal">
+          <div class="service-card__media">
+            <img src="assets/img/svc-asesoria.jpg" alt="Asesoría estratégica en comercio exterior" loading="lazy">
+            <span class="service-card__num">04</span>
+            <div class="service-card__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+          </div>
+          <div class="service-card__body">
+            <h3 class="service-card__title">Asesoría Integral en Comercio Exterior</h3>
+            <p class="service-card__summary">Diagnóstico normativo, bancario y tributario para grandes empresas, PyMEs y personas que inician su primera importación.</p>
+            <div class="service-card__details">
+              <ul class="service-card__list">
+                <li>Interpretación actualizada de normativa ARCA, Aduana y Secretaría de Comercio.</li>
+                <li>Clasificación NCM compleja y análisis impositivo / convenios vigentes.</li>
+                <li>Estrategia cambiaria y coordinación bancaria de pagos al exterior (BCRA).</li>
+                <li>Acompañamiento en negociación con proveedores y elección de Incoterms.</li>
+                <li>Guía paso a paso para primeros importadores y proyectos PyME.</li>
+              </ul>
+            </div>
+            <button type="button" class="service-card__toggle" aria-expanded="false">
+              <span>Ver detalle de servicios</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- 05 TERCEROS ORGANISMOS -->
+        <article class="service-card reveal">
+          <div class="service-card__media">
+            <img src="assets/img/svc-organismos.jpg" alt="Inspección y certificaciones de terceros organismos" loading="lazy">
+            <span class="service-card__num">05</span>
+            <div class="service-card__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+          </div>
+          <div class="service-card__body">
+            <h3 class="service-card__title">Intervenciones y Terceros Organismos</h3>
+            <p class="service-card__summary">Tramitación previa de autorizaciones, licencias y certificaciones técnicas para que tu mercadería no quede detenida.</p>
+            <div class="service-card__details">
+              <ul class="service-card__list">
+                <li>ANMAT (productos médicos, cosméticos, domisanitarios) e INAL (RNE / RNPA).</li>
+                <li>SENASA (productos de origen animal, vegetal y embalajes).</li>
+                <li>Seguridad Eléctrica, INTI e IRAM.</li>
+                <li>Lealtad Comercial, etiquetado e intervenciones técnicas vigentes.</li>
+                <li>Flora y Fauna (CITES) y RENPRE.</li>
+              </ul>
+            </div>
+            <button type="button" class="service-card__toggle" aria-expanded="false">
+              <span>Ver detalle de servicios</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- 06 LOGÍSTICA NACIONAL -->
+        <article class="service-card reveal">
+          <div class="service-card__media">
+            <img src="assets/img/svc-logistica.jpg" alt="Depósito nacional y distribución logística" loading="lazy">
+            <span class="service-card__num">06</span>
+            <div class="service-card__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            </div>
+          </div>
+          <div class="service-card__body">
+            <h3 class="service-card__title">Logística Nacional y Servicios Adicionales</h3>
+            <p class="service-card__summary">Continuidad operativa después del despacho: depósito, control de stock, distribución a todo el país y capacitación.</p>
+            <div class="service-card__details">
+              <ul class="service-card__list">
+                <li>Almacenamiento en depósito nacional y control de inventario.</li>
+                <li>Fletes y distribución local (AMBA) y hacia todo el interior del país.</li>
+                <li>Cuadrillas eventuales para carga y descarga de contenedores.</li>
+                <li>Capacitación práctica en comercio exterior para equipos de empresas.</li>
+              </ul>
+            </div>
+            <button type="button" class="service-card__toggle" aria-expanded="false">
+              <span>Ver detalle de servicios</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CÓMO TRABAJAMOS TU OPERACIÓN (FRANJA COMPACTA DE 4 PASOS) -->
+  <section class="section section--dark">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow eyebrow--light">Método de Trabajo</span>
+        <h2 class="section-title section-title--light">Cómo trabajamos tu operación, paso a paso</h2>
+        <p class="section-subtitle section-subtitle--light">Un protocolo claro desde el primer análisis hasta que la mercadería llega a tus manos, sin sobresaltos.</p>
+      </div>
+
+      <div class="process-grid">
+        <div class="process-step reveal">
+          <span class="process-step__num">01</span>
+          <h3 class="process-step__title">Diagnóstico y Costeo</h3>
+          <p class="process-step__desc">Analizamos tu mercadería, posición arancelaria (NCM), permisos previos y costo total puesto en destino antes de que compres.</p>
+        </div>
+        <div class="process-step reveal">
+          <span class="process-step__num">02</span>
+          <h3 class="process-step__title">Documentación y Permisos</h3>
+          <p class="process-step__desc">Revisamos factura comercial, packing list, certificados y gestionamos terceros organismos para evitar trabas o multas.</p>
+        </div>
+        <div class="process-step reveal">
+          <span class="process-step__num">03</span>
+          <h3 class="process-step__title">Logística y Despacho</h3>
+          <p class="process-step__desc">Coordinamos flete internacional, seguro de carga y oficialización aduanera en puerto, aeropuerto o frontera.</p>
+        </div>
+        <div class="process-step reveal">
+          <span class="process-step__num">04</span>
+          <h3 class="process-step__title">Liberación y Entrega</h3>
+          <p class="process-step__desc">Seguimiento en cada canal hasta el libramiento aduanero y coordinación de entrega final en tu depósito.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. BANNER COMPACTO HACIA HERRAMIENTAS INTERACTIVAS -->
+  <section class="section">
+    <div class="container">
+      <div class="tools-banner reveal">
+        <div>
+          <div class="tools-banner__pills">
+            <span class="pill-tag">Importación: Courier vs. Formal</span>
+            <span class="pill-tag">Exportación: Exporta Simple vs. Formal</span>
+            <span class="pill-tag">T/C Aduana Hoy</span>
+          </div>
+          <h2>¿No sabés qué régimen conviene para tu operación?</h2>
+          <p>Respondé 3 preguntas simples y recibí una orientación inmediata para tu importación o exportación, además de consultar la placa diaria del Tipo de Cambio Aduanero (CDA).</p>
+        </div>
+        <div class="tools-banner__cta">
+          <a href="herramientas.html" class="btn btn--white btn--lg">Probar orientador gratuito →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. ÚLTIMAS 3 NOVEDADES Y GUÍAS DE COMEX -->
+  <section class="section section--alt" id="novedades">
+    <div class="container">
+      <div class="section-head section-head--split reveal">
+        <div>
+          <span class="eyebrow">Novedades y Guías de Comex</span>
+          <h2 class="section-title">Información práctica y normativa vigente</h2>
+          <p class="section-subtitle">Traduzco la normativa aduanera y los costos reales a decisiones concretas para importadores y exportadores.</p>
+        </div>
+        <a href="novedades.html" class="btn btn--outline">Ver todas las novedades →</a>
+      </div>
+
+      <div class="news-grid" id="homeNewsGrid"></div>
+    </div>
+  </section>
+
+  <!-- 8. PREGUNTAS FRECUENTES (6 PREGUNTAS COMPACTAS) -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head reveal" style="text-align:center;max-width:700px;margin:0 auto 42px;">
+        <span class="eyebrow">Preguntas Frecuentes</span>
+        <h2 class="section-title">Dudas habituales antes de importar o exportar</h2>
+        <p class="section-subtitle" style="margin:0 auto;">Respuestas claras a las consultas que más recibo de empresas, PyMEs y personas que están empezando.</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item reveal">
+          <button type="button" class="faq-item__q" aria-expanded="false">
+            ¿Puedo importar si soy particular o PyME y nunca hice una operación?
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-item__a">
+            <div class="faq-item__a-inner">
+              Sí, totalmente. Acompaño tanto a empresas con años de trayectoria como a PyMEs, unipersonales y particulares que realizan su primera importación. Te explico paso a paso qué inscripción necesitás según el régimen (Courier o Importación Formal) y cómo armar tu operación sin errores.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button type="button" class="faq-item__q" aria-expanded="false">
+            ¿Qué diferencia hay entre importar por Courier y hacer una Importación Formal?
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-item__a">
+            <div class="faq-item__a-inner">
+              El régimen <strong>Courier</strong> aplica para envíos de hasta <strong>USD 3.000 FOB</strong> y hasta <strong>50 kg por bulto</strong> (aclaración importante: el límite de 50 kg es por cada bulto individual, no por el envío total; por ejemplo, 3 bultos de 49 kg encuadran perfectamente). Cuando se superan esos topes, el volumen conviene traerlo por barco/consolidado o existen intervenciones técnicas complejas, corresponde <strong>Importación Formal</strong> con despacho aduanero.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button type="button" class="faq-item__q" aria-expanded="false">
+            ¿Puedo saber cuánto me va a costar importar antes de pagarle al proveedor?
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-item__a">
+            <div class="faq-item__a-inner">
+              Sí, y es lo más recomendable. Con la factura proforma o ficha técnica del producto realizo la clasificación arancelaria (NCM) y armo una <strong>ingeniería de costos previa</strong> completa (flete, seguro, derechos, tributos, gastos locales y honorarios) para que decidas con el número real puesto en tu depósito.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button type="button" class="faq-item__q" aria-expanded="false">
+            ¿Qué productos requieren permisos especiales de Terceros Organismos?
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-item__a">
+            <div class="faq-item__a-inner">
+              Alimentos y bebidas (INAL), cosméticos, productos médicos o domisanitarios (ANMAT), mercaderías de origen animal o vegetal (SENASA), equipos eléctricos enchufables (Seguridad Eléctrica / INTI / IRAM), juguetes o sustancias controladas (RENPRE), entre otros. Siempre validamos las intervenciones antes de embarcar.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button type="button" class="faq-item__q" aria-expanded="false">
+            ¿Te encargás también del flete internacional y del seguro, o solo del despacho aduanero?
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-item__a">
+            <div class="faq-item__a-inner">
+              Podés contratar solo el despacho aduanero o la <strong>solución integral completa</strong>: además de Despachante de Aduana soy Agente de Cargas Internacional, por lo que coordino fletes marítimos, aéreos y terrestres, seguro internacional Todo Riesgo y entrega final en tu depósito.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button type="button" class="faq-item__q" aria-expanded="false">
+            ¿Cómo funciona Exporta Simple si quiero empezar a exportar?
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-item__a">
+            <div class="faq-item__a-inner">
+              <strong>Exporta Simple</strong> te permite exportar con CUIT activa, Clave Fiscal 3+ y Factura E sin inscribirte como exportador en Aduana. Con la <strong>Res. General Conjunta 5846/2026</strong>, si tu producto tiene 0% de derechos de exportación opera sin topes de monto. Podés probar nuestro <a href="herramientas.html" style="color:var(--blue-600);font-weight:700;text-decoration:underline;">Orientador de Exportación</a> o escribirme para evaluar tu caso.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. CONTACTO Y FORMULARIO DOBLE CANAL -->
+  <section class="section section--alt" id="contacto">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Contacto Directo</span>
+        <h2 class="section-title">Contame qué necesitás importar o exportar</h2>
+        <p class="section-subtitle">Completá el formulario para enviar tu consulta ordenada por WhatsApp o correo, o escribime directamente.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="reveal">
+          <div class="contact-cards">
+            <a href="https://wa.me/5491139455931?text=Hola%20Alejandro%2C%20te%20consulto%20desde%20tu%20web%20por%20una%20operaci%C3%B3n%20de%20comercio%20exterior." target="_blank" rel="noopener" class="contact-item">
+              <div class="contact-item__icon contact-item__icon--wa">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.34.14 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.57 0 11.92-5.34 11.92-11.91 0-3.18-1.24-6.17-3.47-8.41ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.85 9.85 0 0 1-1.52-5.25c0-5.46 4.45-9.9 9.93-9.9 2.65 0 5.14 1.03 7.01 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.45 9.89-9.91 9.89Z"/></svg>
+              </div>
+              <div>
+                <small>WhatsApp Directo</small>
+                <strong>+54 9 11 3945 5931</strong>
+              </div>
+            </a>
+
+            <a href="mailto:alejandro.potter@outlook.es?subject=Consulta%20desde%20la%20Web%20-%20Comercio%20Exterior" class="contact-item">
+              <div class="contact-item__icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <small>Correo Electrónico</small>
+                <strong>alejandro.potter@outlook.es</strong>
+              </div>
+            </a>
+
+            <a href="https://www.instagram.com/alejandropotter.com.ar/" target="_blank" rel="noopener" class="contact-item">
+              <div class="contact-item__icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              </div>
+              <div>
+                <small>Instagram · T/C Diario y Guías</small>
+                <strong>@alejandropotter.com.ar</strong>
+              </div>
+            </a>
+
+            <a href="https://www.linkedin.com/in/alejandro-potter-77041b38" target="_blank" rel="noopener" class="contact-item">
+              <div class="contact-item__icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              </div>
+              <div>
+                <small>LinkedIn Profesional</small>
+                <strong>Alejandro Potter</strong>
+              </div>
+            </a>
+          </div>
+
+          <div class="locations-box">
+            <h3>Presencia Operativa</h3>
+            <div class="locations-pills">
+              <span class="loc-pill">📍 Temperley</span>
+              <span class="loc-pill">📍 CABA</span>
+              <span class="loc-pill">✈️ Aeropuerto Internacional de Ezeiza</span>
+            </div>
+            <p>Operativa aduanera y logística en puertos de Buenos Aires, Aeropuerto de Ezeiza, Zona Franca La Plata y aduanas del país.</p>
+          </div>
+        </div>
+
+        <form class="quote-form reveal" id="quoteForm" onsubmit="return false;">
+          <h3>Solicitar cotización o asesoramiento</h3>
+          <p class="quote-form__lead">Elegí al final si preferís enviarlo por WhatsApp (respuesta rápida) o por correo electrónico.</p>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="fNombre">Nombre y apellido *</label>
+              <input type="text" id="fNombre" class="form-control" placeholder="Ej. Martín Gómez" required>
+            </div>
+            <div class="form-group">
+              <label for="fPerfil">Perfil</label>
+              <select id="fPerfil" class="form-control">
+                <option value="Empresa / Gran Importador">Empresa</option>
+                <option value="PyME">PyME</option>
+                <option value="Unipersonal / Emprendimiento">Unipersonal / Emprendimiento</option>
+                <option value="Particular (primera importación)">Particular</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="fOperacion">Tipo de operación</label>
+              <select id="fOperacion" class="form-control">
+                <option value="Importación Formal">Importación Formal</option>
+                <option value="Importación por Courier">Importación por Courier</option>
+                <option value="Exportación / Exporta Simple">Exportación / Exporta Simple</option>
+                <option value="Flete y Seguro Internacional">Flete y Seguro Internacional</option>
+                <option value="Terceros Organismos (ANMAT/INAL/SENASA/INTI)">Terceros Organismos</option>
+                <option value="Asesoría / Ingeniería de Costos">Asesoría / Costeo previo</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="fProducto">Producto y origen / destino (opcional)</label>
+              <input type="text" id="fProducto" class="form-control" placeholder="Ej. Repuestos desde China / Exportación a Chile">
+            </div>
+            <div class="form-group form-group--full">
+              <label for="fMensaje">Contame brevemente tu consulta *</label>
+              <textarea id="fMensaje" class="form-control" placeholder="Ej. Valor aproximado, cantidad de bultos o peso, o qué necesitás evaluar antes de avanzar..." required></textarea>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" id="btnSendWhatsApp" class="btn btn--whatsapp">Enviar por WhatsApp</button>
+            <button type="button" id="btnSendEmail" class="btn btn--navy">Enviar por Correo</button>
+          </div>
+          <div class="form-feedback" id="formFeedback" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. FOOTER PROFESIONAL -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand">
+            <div class="brand__mark"><img src="assets/img/logo-mark.png" alt="Logo Alejandro Potter"></div>
+            <div class="brand__text">
+              <span class="brand__name">Alejandro Potter</span>
+              <span class="brand__sub">Comercio Exterior</span>
+            </div>
+          </div>
+          <p class="footer__desc">Despachante de Aduana, Asesor en Comercio Exterior y Agente de Cargas Internacional. Más de 20 años acompañando operaciones en Argentina.</p>
+          <div class="social-row">
+            <a href="https://www.instagram.com/alejandropotter.com.ar/" target="_blank" rel="noopener" class="social-btn">Instagram</a>
+            <a href="https://www.linkedin.com/in/alejandro-potter-77041b38" target="_blank" rel="noopener" class="social-btn">LinkedIn</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer__title">Navegación</h4>
+          <ul class="footer__links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#sobre-mi">Sobre mí</a></li>
+            <li><a href="#servicios">Servicios Integrales</a></li>
+            <li><a href="herramientas.html">Herramientas y T/C</a></li>
+            <li><a href="novedades.html">Novedades Comex</a></li>
+            <li><a href="#faq">Preguntas Frecuentes</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer__title">Presencia Operativa</h4>
+          <ul class="footer__links">
+            <li>Temperley (Zona Sur GBA)</li>
+            <li>CABA (Microcentro / Puerto)</li>
+            <li>Aeropuerto Internacional de Ezeiza</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer__title">Contacto Directo</h4>
+          <ul class="footer__links">
+            <li><a href="https://wa.me/5491139455931" target="_blank" rel="noopener">+54 9 11 3945 5931</a></li>
+            <li><a href="mailto:alejandro.potter@outlook.es">alejandro.potter@outlook.es</a></li>
+            <li><a href="#contacto">Formulario de cotización</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Alejandro Potter · Comercio Exterior · www.alejandropotter.com.ar</span>
+        <span>Despachos de Aduana · Cargas Internacionales · Consultoría</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+  <a href="https://wa.me/5491139455931?text=Hola%20Alejandro%2C%20te%20consulto%20desde%20tu%20web%20por%20una%20operaci%C3%B3n%20de%20comercio%20exterior." target="_blank" rel="noopener" class="wa-float" aria-label="Consultar por WhatsApp">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.34.14 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.57 0 11.92-5.34 11.92-11.91 0-3.18-1.24-6.17-3.47-8.41ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.85 9.85 0 0 1-1.52-5.25c0-5.46 4.45-9.9 9.93-9.9 2.65 0 5.14 1.03 7.01 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.45 9.89-9.91 9.89Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
+    <span class="wa-float__label">¿Consultás por una operación?</span>
+  </a>
+
+  <script src="js/data-tc.js"></script>
+  <script src="js/data-novedades.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

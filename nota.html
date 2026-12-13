@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nota de Comercio Exterior — Alejandro Potter</title>
+  <meta name="description" content="Análisis práctico y normativa de comercio exterior en Argentina por Alejandro Potter.">
+  <link rel="icon" type="image/png" href="assets/img/logo-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR DIARIA -->
+  <div class="tc-bar">
+    <div class="container tc-bar__inner">
+      <div class="tc-bar__data">
+        <span class="tc-bar__badge"><span class="tc-pulse"></span> Dólar Aduana (CDA)</span>
+        <span class="tc-bar__values">
+          Compra <strong data-tc-compra>$1.620,00</strong>
+          <span class="tc-bar__sep">|</span>
+          Venta <strong data-tc-venta>$1.629,00</strong>
+        </span>
+        <span class="tc-bar__date">· Actualizado <span data-tc-fecha>14/12</span></span>
+      </div>
+      <div class="tc-bar__right">
+        <a href="herramientas.html#tipo-cambio" class="tc-bar__link">Herramientas y T/C →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header is-solid" id="siteHeader">
+    <div class="container header__inner">
+      <a href="index.html" class="brand" aria-label="Alejandro Potter Comercio Exterior - Inicio">
+        <div class="brand__mark"><img src="assets/img/logo-mark.png" alt="Logo Alejandro Potter"></div>
+        <div class="brand__text">
+          <span class="brand__name">Alejandro Potter</span>
+          <span class="brand__sub">Comercio Exterior</span>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="Navegación principal">
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link">Inicio</a></li>
+          <li><a href="index.html#sobre-mi" class="nav__link">Sobre mí</a></li>
+          <li><a href="index.html#servicios" class="nav__link">Servicios</a></li>
+          <li><a href="herramientas.html" class="nav__link">Herramientas</a></li>
+          <li><a href="novedades.html" class="nav__link is-active">Novedades</a></li>
+          <li><a href="index.html#contacto" class="nav__link">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <a href="index.html#contacto" class="btn btn--primary btn--sm btn--hide-mobile">Cotizar operación</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <ul class="mobile-drawer__list">
+      <li><a href="index.html" class="mobile-drawer__link">Inicio</a></li>
+      <li><a href="herramientas.html" class="mobile-drawer__link">Herramientas</a></li>
+      <li><a href="novedades.html" class="mobile-drawer__link">Novedades</a></li>
+      <li><a href="index.html#contacto" class="mobile-drawer__link">Contacto</a></li>
+    </ul>
+  </div>
+
+  <!-- ARTICLE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <a href="novedades.html" style="display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:0.78rem;color:#8FC4F4;margin-bottom:18px;">← Volver a todas las novedades</a>
+      <p id="articleHeroMeta" style="font-family:var(--font-mono);font-size:0.78rem;color:#8FC4F4;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;"></p>
+      <h1 id="articleHeroTitle">Cargando nota...</h1>
+    </div>
+  </section>
+
+  <!-- ARTICLE CONTENT -->
+  <section class="section">
+    <div class="container">
+      <div class="article-wrap" id="articleContainer"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <span>© 2026 Alejandro Potter · Comercio Exterior · www.alejandropotter.com.ar</span>
+        <a href="novedades.html" style="color:#8FC4F4;">Ver más novedades →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data-tc.js"></script>
+  <script src="js/data-novedades.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
