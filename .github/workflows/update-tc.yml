@@ -1,0 +1,118 @@
+name: Actualizar Tipo de Cambio Aduanero (CDA)
+
+on:
+  schedule:
+    # Lunes a Viernes: 09:15 AM y 10:30 AM hora Argentina (UTC-3 = 12:15 y 13:30 UTC)
+    - cron: '15 12 * * 1-5'
+    - cron: '30 13 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-tc:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del sitio
+        uses: actions/checkout@v4
+
+      - name: Consultar Tipo de Cambio oficial en CDA y actualizar js/data-tc.js
+        run: |
+          python3 - << 'EOF'
+          import re
+          import urllib.request
+          import sys
+
+          url = "https://www.cda.org.ar/"
+          req = urllib.request.Request(
+              url,
+              headers={"User-Agent": "Mozilla/5.0 (compatible; AlejandroPotterComexBot/1.0)"}
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=20) as resp:
+                  html = resp.read().decode("utf-8", errors="ignore")
+          except Exception as e:
+              print(f"No se pudo conectar a CDA: {e}")
+              sys.exit(0)
+
+          # Limpiar tags HTML para leer el encabezado público exacto de CDA
+          text = re.sub(r"<[^>]+>", " ", html)
+          text = re.sub(r"\s+", " ", text)
+
+          # Formato real verificado en cda.org.ar:
+          # "Dólar: 14/12/2026 | Compra: $1620.0000 | Venta: $1629.0000"
+          m = re.search(
+              r"D[oó]lar\s*:\s*(\d{1,2}/\d{1,2}/\d{2,4})\s*\|\s*Compra\s*:\s*\$\s*([\d.,]+)\s*\|\s*Venta\s*:\s*\$\s*([\d.,]+)",
+              text,
+              re.IGNORECASE
+          )
+          if not m:
+              print("No se encontró el patrón de Dólar en CDA; se mantiene el valor vigente sin modificar.")
+              sys.exit(0)
+
+          fecha_raw, compra_raw, venta_raw = m.group(1), m.group(2), m.group(3)
+
+          def fmt_ar(num_str):
+              # Normalizar separador decimal (CDA suele usar punto: 1620.0000)
+              clean = num_str.strip()
+              if "," in clean and "." in clean:
+                  if clean.rfind(",") > clean.rfind("."):
+                      clean = clean.replace(".", "").replace(",", ".")
+                  else:
+                      clean = clean.replace(",", "")
+              elif "," in clean:
+                  clean = clean.replace(",", ".")
+              val = float(clean)
+              # Formato argentino: $1.620,00
+              en = f"{val:,.2f}"
+              return "$" + en.replace(",", "X").replace(".", ",").replace("X", ".")
+
+          compra_fmt = fmt_ar(compra_raw)
+          venta_fmt = fmt_ar(venta_raw)
+
+          parts = fecha_raw.split("/")
+          fecha_corta = f"{parts[0].zfill(2)}/{parts[1].zfill(2)}"
+          year = parts[2] if len(parts[2]) == 4 else f"20{parts[2]}"
+          fecha_completa = f"{parts[0].zfill(2)}/{parts[1].zfill(2)}/{year}"
+
+          new_content = f'''/* ==========================================================================
+             TIPO DE CAMBIO ADUANERO DIARIO (FUENTE OFICIAL: WWW.CDA.ORG.AR)
+             Actualización automática Lunes a Viernes — No inventar cifras.
+             ========================================================================== */
+          window.SITE_TC = {{
+            fechaCorta: "{fecha_corta}",
+            fechaCompleta: "{fecha_completa}",
+            compra: "{compra_fmt}",
+            venta: "{venta_fmt}",
+            moneda: "Dólar Oficial (Aduana / BNA)",
+            fuente: "Centro Despachantes de Aduana (CDA)",
+            fuenteUrl: "https://www.cda.org.ar"
+          }};
+          '''
+          # Quitar indentación heredada del bloque multilínea
+          lines = [line[10:] if line.startswith("          ") else line for line in new_content.splitlines()]
+          final_js = "\n".join(lines).lstrip() + "\n"
+
+          with open("js/data-tc.js", "r", encoding="utf-8") as f:
+              old_js = f.read()
+
+          if old_js.strip() == final_js.strip():
+              print(f"Sin cambios: {fecha_completa} Compra {compra_fmt} | Venta {venta_fmt}")
+          else:
+              with open("js/data-tc.js", "w", encoding="utf-8") as f:
+                  f.write(final_js)
+              print(f"Actualizado: {fecha_completa} Compra {compra_fmt} | Venta {venta_fmt}")
+          EOF
+
+      - name: Publicar actualización si hubo cambio
+        run: |
+          if git diff --quiet js/data-tc.js; then
+            echo "No hay cambios para publicar."
+          else
+            git config user.name "Asistente Comex Bot"
+            git config user.email "bot@alejandropotter.com.ar"
+            git add js/data-tc.js
+            git commit -m "chore(tc): actualizar Tipo de Cambio CDA"
+            git push
+          fi
