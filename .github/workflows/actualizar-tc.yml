@@ -1,0 +1,44 @@
+name: Actualizar Tipo de Cambio Diario (CDA)
+
+on:
+  schedule:
+    # Todos los días a las 00:01 hora Argentina (UTC-3 = 03:01 UTC)
+    - cron: '1 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar-tc-cda
+  cancel-in-progress: false
+
+jobs:
+  update-tc:
+    name: Consultar zócalo CDA y actualizar sitio
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Leer T/C del zócalo superior de CDA y actualizar archivos
+        run: node scripts/update-tc.mjs
+
+      - name: Publicar cambios si el T/C cambió
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "El Tipo de Cambio no cambió. No se genera commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add js/data-tc.js index.html herramientas.html novedades.html
+          FECHA=$(node -e "const fs=require('fs');const c=fs.readFileSync('js/data-tc.js','utf8');const m=c.match(/fechaCompleta:\s*\"([^\"]+)\"/);console.log(m?m[1]:'diario');")
+          git commit -m "chore(tc): actualizar tipo de cambio CDA (${FECHA})"
+          git push origin main
