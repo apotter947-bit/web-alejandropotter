@@ -20,7 +20,7 @@ const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, "..");
 
 const DATA_TC_PATH = path.join(ROOT_DIR, "js", "data-tc.js");
-const HTML_FILES = ["index.html", "herramientas.html", "novedades.html"];
+const HTML_FILES = ["index.html", "herramientas.html", "novedades.html", "nota.html"];
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -88,6 +88,7 @@ function normalizeDate(rawDate) {
   return {
     fechaCorta: `${day}/${month}`,
     fechaCompleta: `${day}/${month}/${year}`,
+    versionTag: `${year}${month}${day}`,
   };
 }
 
@@ -122,7 +123,7 @@ function extractFromHeaderTop(html) {
     );
   }
 
-  const { fechaCorta, fechaCompleta } = normalizeDate(match[1]);
+  const { fechaCorta, fechaCompleta, versionTag } = normalizeDate(match[1]);
   const compraNum = parseNumber(match[2]);
   const ventaNum = parseNumber(match[3]);
 
@@ -133,7 +134,7 @@ function extractFromHeaderTop(html) {
     throw new Error(`Inconsistencia: Venta (${venta}) menor que Compra (${compra}).`);
   }
 
-  return { fechaCorta, fechaCompleta, compra, venta };
+  return { fechaCorta, fechaCompleta, versionTag, compra, venta };
 }
 
 async function fetchCdaHtml() {
@@ -195,7 +196,10 @@ window.SITE_TC = {
 `;
 }
 
-async function updateHtmlFallback(filePath, { fechaCorta, fechaCompleta, compra, venta }) {
+async function updateHtmlFallback(
+  filePath,
+  { fechaCorta, fechaCompleta, versionTag, compra, venta }
+) {
   let content;
   try {
     content = await fs.readFile(filePath, "utf8");
@@ -208,7 +212,8 @@ async function updateHtmlFallback(filePath, { fechaCorta, fechaCompleta, compra,
     .replace(/(<[^>]*\bdata-tc-compra(?=[>\s])[^>]*>)([^<]*)(<\/[^>]+>)/g, `$1${compra}$3`)
     .replace(/(<[^>]*\bdata-tc-venta(?=[>\s])[^>]*>)([^<]*)(<\/[^>]+>)/g, `$1${venta}$3`)
     .replace(/(<[^>]*\bdata-tc-fecha(?=[>\s])[^>]*>)([^<]*)(<\/[^>]+>)/g, `$1${fechaCorta}$3`)
-    .replace(/(<[^>]*\bdata-tc-fecha-full(?=[>\s])[^>]*>)([^<]*)(<\/[^>]+>)/g, `$1${fechaCompleta}$3`);
+    .replace(/(<[^>]*\bdata-tc-fecha-full(?=[>\s])[^>]*>)([^<]*)(<\/[^>]+>)/g, `$1${fechaCompleta}$3`)
+    .replace(/src="js\/data-tc\.js(?:\?v=[^"]*)?"/g, `src="js/data-tc.js?v=${versionTag}"`);
 
   if (updated !== content) {
     await fs.writeFile(filePath, updated, "utf8");
