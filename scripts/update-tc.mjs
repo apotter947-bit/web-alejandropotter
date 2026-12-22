@@ -2,7 +2,7 @@
 /**
  * Actualiza el Tipo de Cambio Aduanero leyendo exclusivamente el zócalo superior
  * (.header-top) de https://www.cda.org.ar y actualiza js/data-tc.js junto con
- * los valores de respaldo en los HTML del sitio.
+ * los valores de respaldo y cache-busting en los HTML del sitio.
  *
  * Sin dependencias externas (Node.js 18+).
  */
@@ -12,8 +12,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const CDA_URL = "https://www.cda.org.ar/";
-const MAX_ATTEMPTS = 3;
-const RETRY_DELAY_MS = 5000;
+const MAX_ATTEMPTS = 4;
+const RETRY_DELAY_MS = 6000;
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -137,7 +137,7 @@ function extractFromHeaderTop(html) {
   return { fechaCorta, fechaCompleta, versionTag, compra, venta };
 }
 
-async function fetchCdaHtml() {
+async function fetchCdaTipoCambio() {
   let lastError;
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
     try {
@@ -165,7 +165,9 @@ async function fetchCdaHtml() {
       if (!html || html.length < 500) {
         throw new Error(`Respuesta HTML inesperadamente corta (${html.length} bytes).`);
       }
-      return html;
+
+      // Validar extracción dentro del bucle de reintentos para tolerar respuestas parciales
+      return extractFromHeaderTop(html);
     } catch (err) {
       lastError = err;
       console.warn(`Intento ${attempt}/${MAX_ATTEMPTS} fallido al consultar CDA: ${err.message}`);
@@ -175,7 +177,7 @@ async function fetchCdaHtml() {
     }
   }
   throw new Error(
-    `No se pudo consultar ${CDA_URL} tras ${MAX_ATTEMPTS} intentos: ${lastError.message}`
+    `No se pudo obtener el T/C de ${CDA_URL} tras ${MAX_ATTEMPTS} intentos: ${lastError.message}`
   );
 }
 
@@ -196,6 +198,18 @@ window.SITE_TC = {
 `;
 }
 
+function replaceTagContent(html, attrName, value) {
+  const pattern = new RegExp(
+    `((?:<[^>]*\\b${attrName}(?=[>\\s])[^>]*>)+)([^<]*)(<\\/[^>]+>)`,
+    "g"
+  );
+  // Usar función callback para evitar que "$1" en "$1.619,00" se interprete como grupo de captura
+  return html.replace(pattern, (_, openTags, _oldVal, closeTag) => {
+    const singleOpenTag = openTags.match(/<[^>]+>/)[0];
+    return `${singleOpenTag}${value}${closeTag}`;
+  });
+}
+
 async function updateHtmlFallback(
   filePath,
   { fechaCorta, fechaCompleta, versionTag, compra, venta }
@@ -208,12 +222,14 @@ async function updateHtmlFallback(
     throw err;
   }
 
-  const updated = content
-    .replace(/(<[^>]*\bdata-tc-compra(?=[>\s])[^>]*>)([^<]*)(<\/[^>]+>)/g, `$1${compra}$3`)
-    .replace(/(<[^>]*\bdata-tc-venta(?=[>\s])[^>]*>)([^<]*)(<\/[^>]+>)/g, `$1${venta}$3`)
-    .replace(/(<[^>]*\bdata-tc-fecha(?=[>\s])[^>]*>)([^<]*)(<\/[^>]+>)/g, `$1${fechaCorta}$3`)
-    .replace(/(<[^>]*\bdata-tc-fecha-full(?=[>\s])[^>]*>)([^<]*)(<\/[^>]+>)/g, `$1${fechaCompleta}$3`)
-    .replace(/src="js\/data-tc\.js(?:\?v=[^"]*)?"/g, `src="js/data-tc.js?v=${versionTag}"`);
+  let updated = replaceTagContent(content, "data-tc-compra", compra);
+  updated = replaceTagContent(updated, "data-tc-venta", venta);
+  updated = replaceTagContent(updated, "data-tc-fecha", fechaCorta);
+  updated = replaceTagContent(updated, "data-tc-fecha-full", fechaCompleta);
+  updated = updated.replace(
+    /src="js\/data-tc\.js(?:\?v=[^"]*)?"/g,
+    () => `src="js/data-tc.js?v=${versionTag}"`
+  );
 
   if (updated !== content) {
     await fs.writeFile(filePath, updated, "utf8");
@@ -224,8 +240,7 @@ async function updateHtmlFallback(
 
 async function main() {
   console.log(`Consultando zócalo superior de ${CDA_URL}...`);
-  const html = await fetchCdaHtml();
-  const tc = extractFromHeaderTop(html);
+  const tc = await fetchCdaTipoCambio();
   console.log(
     `Datos obtenidos del zócalo CDA -> Fecha: ${tc.fechaCompleta} | Compra: ${tc.compra} | Venta: ${tc.venta}`
   );
