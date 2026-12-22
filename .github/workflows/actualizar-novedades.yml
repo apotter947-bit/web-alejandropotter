@@ -1,0 +1,60 @@
+name: Actualizar Novedades Normativas Diarias (10:00)
+
+on:
+  schedule:
+    # Lunes a Viernes a las 10:00 AM hora Argentina (UTC-3 = 13:00 UTC)
+    - cron: '0 13 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      target_date:
+        description: 'Fecha opcional en CDA (DD/MM/AAAA). Vacío = hoy en Argentina.'
+        required: false
+        default: ''
+      dry_run:
+        description: 'Solo probar sin publicar cambios en la web'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: web-main-write
+  cancel-in-progress: false
+
+jobs:
+  update-novedades:
+    name: Evaluar normativas del día (CDA) y actualizar Novedades web
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Consultar CDA y generar notas normativas relevantes
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TARGET_DATE: ${{ github.event.inputs.target_date }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: node scripts/update-novedades.mjs
+
+      - name: Publicar cambios si hubo normativa relevante
+        if: ${{ github.event.inputs.dry_run != 'true' && github.event.inputs.dry_run != true }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Sin novedades normativas nuevas para publicar hoy."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add js/data-novedades.js index.html novedades.html nota.html
+          TITULO=$(node -e "const fs=require('fs'),vm=require('vm');const s={window:{}};vm.runInNewContext(fs.readFileSync('js/data-novedades.js','utf8'),s);console.log(s.window.SITE_NOVEDADES[0]?.slug || 'diario');")
+          git commit -m "feat(novedades): publicar normativa del dia (${TITULO})"
+          git pull --rebase --autostash origin main
+          git push origin main

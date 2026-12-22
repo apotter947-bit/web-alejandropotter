@@ -1,0 +1,50 @@
+name: Eliminar Novedad Web (A Demanda)
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: 'Slug exacto de la nota a eliminar de www.alejandropotter.com.ar'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: web-main-write
+  cancel-in-progress: false
+
+jobs:
+  delete-novedad:
+    name: Eliminar publicación de la web
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Eliminar nota y validar js/data-novedades.js
+        env:
+          DELETE_SLUG: ${{ github.event.inputs.slug }}
+        run: node scripts/delete-novedad.mjs
+
+      - name: Publicar actualización en main
+        env:
+          SLUG: ${{ github.event.inputs.slug }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Sin cambios para commitear."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add js/data-novedades.js index.html novedades.html nota.html
+          git commit -m "chore(novedades): eliminar nota (${SLUG})"
+          git pull --rebase --autostash origin main
+          git push origin main

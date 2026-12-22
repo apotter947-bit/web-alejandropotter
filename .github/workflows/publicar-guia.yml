@@ -1,0 +1,55 @@
+name: Publicar Guía Práctica Web (A Demanda)
+
+on:
+  workflow_dispatch:
+    inputs:
+      nota_json_base64:
+        description: 'Objeto JSON UTF-8 de la guía aprobada por Alejandro, codificado en Base64'
+        required: true
+        type: string
+      replace_existing:
+        description: 'Reemplazar si ya existe una nota con el mismo slug'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: web-main-write
+  cancel-in-progress: false
+
+jobs:
+  publish-guia:
+    name: Publicar guía práctica aprobada en la web
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validar e insertar guía práctica en js/data-novedades.js
+        env:
+          NOTA_JSON_BASE64: ${{ github.event.inputs.nota_json_base64 }}
+          REPLACE_EXISTING: ${{ github.event.inputs.replace_existing }}
+        run: node scripts/publish-guia.mjs
+
+      - name: Publicar actualización en main
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Sin cambios para commitear."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add js/data-novedades.js index.html novedades.html nota.html
+          SLUG=$(node -e "const fs=require('fs'),vm=require('vm');const s={window:{}};vm.runInNewContext(fs.readFileSync('js/data-novedades.js','utf8'),s);console.log(s.window.SITE_NOVEDADES[0]?.slug || 'guia');")
+          git commit -m "feat(novedades): publicar guia practica (${SLUG})"
+          git pull --rebase --autostash origin main
+          git push origin main
