@@ -1,34 +1,82 @@
 /* ==========================================================================
    NOVEDADES Y GUÍAS DE COMEX (BLOG SEO)
-   Replica y adapta los posteos aprobados de Instagram y LinkedIn.
-   Para sumar una nota nueva, agregá un objeto al inicio del array.
+   Normativa diaria automatizada vía GitHub Actions (10:00 hs ART, lun a vie)
+   y Guías Prácticas publicadas a demanda por Alejandro Potter.
    ========================================================================== */
 window.SITE_NOVEDADES = [
   {
-    slug: "courier-vs-importacion-formal-argentina",
-    categoria: "Guía Práctica",
-    norma: "Régimen Courier · ARCA",
-    fecha: "14/12/2026",
-    lectura: "4 min de lectura",
-    titulo: "Courier vs. Importación Formal: cuándo conviene cada régimen (y la regla real de los 50 kg)",
-    resumen: "Uno de los errores más comunes al cotizar una importación es confundir el límite de peso del Courier. Te explico cuándo encuadra y cuándo te conviene despacho formal.",
-    imagen: "assets/img/svc-cargas.jpg",
-    contenido: [
+    "slug": "rigi-adhesion-petroleo-gas-geopark-res-me-2201-2026",
+    "categoria": "Normativa",
+    "norma": "Res. ME 2201/2026",
+    "fecha": "23/12/2026",
+    "lectura": "2 min de lectura",
+    "titulo": "RIGI en Petróleo y Gas: aprueban nuevo proyecto de inversión por más de 50 pozos en Vaca Muerta",
+    "resumen": "El Ministerio de Economía aprobó la adhesión al RIGI de la unión transitoria integrada por GeoPark Argentina y Gas y Petróleo del Neuquén para el desarrollo hidrocarburífero en las áreas Puesto Silva Oeste y Loma Jarillosa Este.",
+    "imagen": "assets/img/hero-port.jpg",
+    "contenido": [
       {
-        tipo: "p",
-        texto: "Cuando una PyME o un particular quiere traer mercadería del exterior, la primera decisión que define el costo final y los tiempos es elegir bien el régimen: <strong>Courier</strong> o <strong>Importación Formal (Despacho General)</strong>."
+        "tipo": "p",
+        "texto": "Mediante la <strong>Resolución ME 2201/2026</strong>, publicada en el Boletín Oficial, el Gobierno nacional aprobó una nueva solicitud de adhesión al <em>Régimen de Incentivo para Grandes Inversiones (RIGI)</em> bajo la modalidad de Proyecto Único para el sector de Petróleo y Gas."
       },
       {
-        tipo: "h2",
-        texto: "La aclaración clave sobre el peso en Courier: es por bulto, no por envío"
+        "tipo": "p",
+        "texto": "La iniciativa está a cargo de la unión transitoria conformada por <strong>GEOPARK ARGENTINA S.A.</strong> y <strong>GAS Y PETROLEO DEL NEUQUEN SOCIEDAD ANONIMA</strong>, enfocada en la explotación y producción de hidrocarburos no convencionales en la Formación Vaca Muerta, provincia del Neuquén."
       },
       {
-        tipo: "p",
-        texto: "Mucha gente descarta el Courier creyendo que el envío completo no puede superar los 50 kg. <strong>Error frecuente:</strong> el límite operativo de 50 kg aplica <strong>por cada bulto (paquete)</strong>, no sobre el peso total del envío."
+        "tipo": "h2",
+        "texto": "Detalles clave del proyecto aprobado"
       },
       {
-        tipo: "ul",
-        items: [
+        "tipo": "ul",
+        "items": [
+          "<strong>Ubicación estratégica:</strong> Las áreas involucradas son 'Loma Jarillosa Este' y 'Puesto Silva Oeste', ubicadas en el departamento Añelo, cubriendo una superficie total combinada de 49,02 km².",
+          "<strong>Plan de desarrollo:</strong> Incluye la perforación, completación y puesta en producción de 52 pozos horizontales no convencionales distribuidos en 12 plataformas multipozo (PADs).",
+          "<strong>Infraestructura complementaria:</strong> Comprende la ejecución de la Planta Central de Procesamiento (CPF) en Puesto Silva Oeste —con una capacidad proyectada de 20.000 barriles diarios de crudo—, además de líneas de interconexión y ductos de evacuación."
+        ]
+      },
+      {
+        "tipo": "h2",
+        "texto": "Impacto operativo y comercial"
+      },
+      {
+        "tipo": "p",
+        "texto": "Este tipo de aprobaciones bajo el paraguas del RIGI dinamizan fuertemente la cadena de valor industrial y de comercio exterior en Argentina. Las operadoras bajo este régimen suelen requerir la importación temporal o definitiva de bienes de capital específicos, equipos petroleros de alta tecnología y suministros especializados para cumplir con sus cronogramas de perforación y construcción de infraestructura."
+      },
+      {
+        "tipo": "h2",
+        "texto": "Mi recomendación práctica"
+      },
+      {
+        "tipo": "p",
+        "texto": "Si tu empresa forma parte de la cadena de proveedores de Oil & Gas o proyectás proveer bienes y servicios a proyectos alcanzados por el RIGI, es fundamental revisar los requisitos aduaneros y normativos específicos de importación para cada etapa de estas grandes obras. Pasame tu caso o tus dudas operativas y lo analizamos juntos en detalle."
+      }
+    ]
+  },
+  {
+    "slug": "courier-vs-importacion-formal-argentina",
+    "categoria": "Guía Práctica",
+    "norma": "Régimen Courier · ARCA",
+    "fecha": "14/12/2026",
+    "lectura": "4 min de lectura",
+    "titulo": "Courier vs. Importación Formal: cuándo conviene cada régimen (y la regla real de los 50 kg)",
+    "resumen": "Uno de los errores más comunes al cotizar una importación es confundir el límite de peso del Courier. Te explico cuándo encuadra y cuándo te conviene despacho formal.",
+    "imagen": "assets/img/svc-cargas.jpg",
+    "contenido": [
+      {
+        "tipo": "p",
+        "texto": "Cuando una PyME o un particular quiere traer mercadería del exterior, la primera decisión que define el costo final y los tiempos es elegir bien el régimen: <strong>Courier</strong> o <strong>Importación Formal (Despacho General)</strong>."
+      },
+      {
+        "tipo": "h2",
+        "texto": "La aclaración clave sobre el peso en Courier: es por bulto, no por envío"
+      },
+      {
+        "tipo": "p",
+        "texto": "Mucha gente descarta el Courier creyendo que el envío completo no puede superar los 50 kg. <strong>Error frecuente:</strong> el límite operativo de 50 kg aplica <strong>por cada bulto (paquete)</strong>, no sobre el peso total del envío."
+      },
+      {
+        "tipo": "ul",
+        "items": [
           "Si tenés en un mismo envío <strong>3 bultos de 49 kg cada uno</strong> (147 kg en total), encuadra perfectamente en Courier siempre que se respeten el tope de valor y el resto de las condiciones.",
           "El tope de valor vigente para Courier es de hasta <strong>USD 3.000 FOB por envío</strong>.",
           "En <strong>Pequeños Envíos (uso personal)</strong> rigen además topes de hasta 3 unidades de la misma especie, sin fin comercial, 5 envíos anuales y franquicia de USD 400 (donde solo se tributa IVA/internos sobre esos USD 400 y aranceles sobre el excedente).",
@@ -36,59 +84,59 @@ window.SITE_NOVEDADES = [
         ]
       },
       {
-        tipo: "h2",
-        texto: "¿Cuándo conviene pasar a Importación Formal?"
+        "tipo": "h2",
+        "texto": "¿Cuándo conviene pasar a Importación Formal?"
       },
       {
-        tipo: "ul",
-        items: [
+        "tipo": "ul",
+        "items": [
           "Cuando la compra supera los <strong>USD 3.000 FOB</strong> o algún bulto individual excede los <strong>50 kg</strong>.",
           "Cuando el volumen o peso hace que el flete aéreo de Courier encarezca demasiado el costo por unidad y conviene consolidado marítimo (LCL) o contenedor completo (FCL).",
           "Cuando la mercadería requiere gestiones formales ante organismos como <strong>ANMAT, INAL, SENASA, INTI o Seguridad Eléctrica</strong>."
         ]
       },
       {
-        tipo: "h2",
-        texto: "Conclusión práctica antes de comprar"
+        "tipo": "h2",
+        "texto": "Conclusión práctica antes de comprar"
       },
       {
-        tipo: "p",
-        texto: "Antes de transferirle al proveedor, siempre conviene comparar en papel ambos escenarios con la posición arancelaria (NCM) exacta. Muchas veces un análisis de 15 minutos te evita sobrecostos o mercadería retenida en Ezeiza."
+        "tipo": "p",
+        "texto": "Antes de transferirle al proveedor, siempre conviene comparar en papel ambos escenarios con la posición arancelaria (NCM) exacta. Muchas veces un análisis de 15 minutos te evita sobrecostos o mercadería retenida en Ezeiza."
       }
     ]
   },
   {
-    slug: "exporta-simple-sin-topes-rg-5846-2026",
-    categoria: "Normativa",
-    norma: "RG Conjunta 5846/2026",
-    fecha: "11/12/2026",
-    lectura: "3 min de lectura",
-    titulo: "Exporta Simple sin topes de monto: qué significa en la práctica para PyMEs y emprendedores",
-    resumen: "La normativa eliminó los topes históricos de USD 15.000 por envío y USD 600.000 anuales para mercaderías con 0% de derechos de exportación. Repasamos requisitos y excepciones.",
-    imagen: "assets/img/svc-aduana.jpg",
-    contenido: [
+    "slug": "exporta-simple-sin-topes-rg-5846-2026",
+    "categoria": "Normativa",
+    "norma": "RG Conjunta 5846/2026",
+    "fecha": "11/12/2026",
+    "lectura": "3 min de lectura",
+    "titulo": "Exporta Simple sin topes de monto: qué significa en la práctica para PyMEs y emprendedores",
+    "resumen": "La normativa eliminó los topes históricos de USD 15.000 por envío y USD 600.000 anuales para mercaderías con 0% de derechos de exportación. Repasamos requisitos y excepciones.",
+    "imagen": "assets/img/svc-aduana.jpg",
+    "contenido": [
       {
-        tipo: "p",
-        texto: "Para empresas chicas, marcas locales y emprendedores que venden al exterior, <strong>Exporta Simple</strong> siempre fue la puerta más ágil para exportar sin estructura aduanera compleja. Con la <strong>Resolución General Conjunta 5846/2026</strong>, el régimen dio un salto muy concreto en escala."
+        "tipo": "p",
+        "texto": "Para empresas chicas, marcas locales y emprendedores que venden al exterior, <strong>Exporta Simple</strong> siempre fue la puerta más ágil para exportar sin estructura aduanera compleja. Con la <strong>Resolución General Conjunta 5846/2026</strong>, el régimen dio un salto muy concreto en escala."
       },
       {
-        tipo: "h2",
-        texto: "¿Qué cambió con los topes de facturación?"
+        "tipo": "h2",
+        "texto": "¿Qué cambió con los topes de facturación?"
       },
       {
-        tipo: "ul",
-        items: [
+        "tipo": "ul",
+        "items": [
           "<strong>Productos con 0% de derechos de exportación:</strong> se eliminaron los topes históricos de USD 15.000 FOB por operación y USD 600.000 FOB anuales. Ahora operan sin límite de monto.",
           "<strong>Excepción importante:</strong> los topes de USD 15.000 por operación y USD 600.000 anuales siguen vigentes únicamente para mercaderías gravadas con derechos de exportación superiores al 0%."
         ]
       },
       {
-        tipo: "h2",
-        texto: "Requisitos básicos para operar por Exporta Simple"
+        "tipo": "h2",
+        "texto": "Requisitos básicos para operar por Exporta Simple"
       },
       {
-        tipo: "ul",
-        items: [
+        "tipo": "ul",
+        "items": [
           "Contar con <strong>CUIT activa</strong> y <strong>Clave Fiscal nivel 3 o superior</strong> ante ARCA.",
           "Estar encuadrado como Responsable Inscripto, Ganancias o <strong>Monotributo</strong> y emitir <strong>Factura E</strong>.",
           "<strong>No exige</strong> estar inscripto en el Registro de Importadores y Exportadores de la Aduana.",
@@ -96,36 +144,36 @@ window.SITE_NOVEDADES = [
         ]
       },
       {
-        tipo: "h2",
-        texto: "¿Conviene siempre Exporta Simple o a veces conviene Exportación Formal?"
+        "tipo": "h2",
+        "texto": "¿Conviene siempre Exporta Simple o a veces conviene Exportación Formal?"
       },
       {
-        tipo: "p",
-        texto: "Exporta Simple es excelente para envíos ágiles puerta a puerta mediante operadores habilitados. Sin embargo, cuando crece el volumen marítimo o terrestre, o necesitás controlar flete, consolidado, reintegros específicos o condiciones Incoterms con tu comprador, conviene comparar costos frente a una <strong>Exportación Formal</strong>."
+        "tipo": "p",
+        "texto": "Exporta Simple es excelente para envíos ágiles puerta a puerta mediante operadores habilitados. Sin embargo, cuando crece el volumen marítimo o terrestre, o necesitás controlar flete, consolidado, reintegros específicos o condiciones Incoterms con tu comprador, conviene comparar costos frente a una <strong>Exportación Formal</strong>."
       }
     ]
   },
   {
-    slug: "costos-clave-antes-de-importar-argentina",
-    categoria: "Costos",
-    norma: "Planificación · Costeo Comex",
-    fecha: "08/12/2026",
-    lectura: "4 min de lectura",
-    titulo: "Antes de transferir al proveedor: los 5 costos clave para calcular tu importación real",
-    resumen: "El error número uno de quien importa por primera vez es mirar solo el precio de fábrica en origen. Armá tu presupuesto real puesto en depósito sin sorpresas.",
-    imagen: "assets/img/svc-asesoria.jpg",
-    contenido: [
+    "slug": "costos-clave-antes-de-importar-argentina",
+    "categoria": "Costos",
+    "norma": "Planificación · Costeo Comex",
+    "fecha": "08/12/2026",
+    "lectura": "4 min de lectura",
+    "titulo": "Antes de transferir al proveedor: los 5 costos clave para calcular tu importación real",
+    "resumen": "El error número uno de quien importa por primera vez es mirar solo el precio de fábrica en origen. Armá tu presupuesto real puesto en depósito sin sorpresas.",
+    "imagen": "assets/img/svc-asesoria.jpg",
+    "contenido": [
       {
-        tipo: "p",
-        texto: "Uno de los mayores riesgos al importar es cerrar una compra mirando únicamente el precio FOB del proveedor. Entre la fábrica en origen y tu depósito en Argentina intervienen rubros aduaneros, logísticos y fiscales que hay que proyectar <strong>antes de pagar</strong>."
+        "tipo": "p",
+        "texto": "Uno de los mayores riesgos al importar es cerrar una compra mirando únicamente el precio FOB del proveedor. Entre la fábrica en origen y tu depósito en Argentina intervienen rubros aduaneros, logísticos y fiscales que hay que proyectar <strong>antes de pagar</strong>."
       },
       {
-        tipo: "h2",
-        texto: "Los 5 bloques que integran tu costeo real"
+        "tipo": "h2",
+        "texto": "Los 5 bloques que integran tu costeo real"
       },
       {
-        tipo: "ul",
-        items: [
+        "tipo": "ul",
+        "items": [
           "<strong>1. Base imponible (Valor CIF):</strong> no solo cuenta el precio de la mercadería (FOB), sino también el flete internacional y el seguro. Sobre ese valor CIF se calculan los tributos aduaneros.",
           "<strong>2. Derechos de Importación y Tasa de Estadística:</strong> dependen 100% de la <strong>posición arancelaria (NCM)</strong> exacta de tu producto. Una mala clasificación puede cambiar radicalmente el número.",
           "<strong>3. Impuestos recuperables / percepciones:</strong> IVA, IVA adicional, Ganancias e Ingresos Brutos según tu condición fiscal. No siempre son costo puro, pero sí impactan en tu capital de trabajo financiero.",
@@ -134,12 +182,12 @@ window.SITE_NOVEDADES = [
         ]
       },
       {
-        tipo: "h2",
-        texto: "Mi recomendación práctica"
+        "tipo": "h2",
+        "texto": "Mi recomendación práctica"
       },
       {
-        tipo: "p",
-        texto: "Con la factura proforma o ficha técnica del producto podemos armar una <strong>ingeniería de costos previa</strong> completa antes de que comprometas fondos. Así sabés exactamente a qué precio te queda cada unidad puesta en tu depósito."
+        "tipo": "p",
+        "texto": "Con la factura proforma o ficha técnica del producto podemos armar una <strong>ingeniería de costos previa</strong> completa antes de que comprometas fondos. Así sabés exactamente a qué precio te queda cada unidad puesta en tu depósito."
       }
     ]
   }
