@@ -5,6 +5,42 @@
    ========================================================================== */
 window.SITE_NOVEDADES = [
   {
+    "slug": "prorroga-excepcion-percepciones-ganancias-iva-importacion-mipymes-rg-arca-5943-202",
+    "categoria": "Normativa",
+    "norma": "Res. Gral. ARCA 5943/2026",
+    "fecha": "28/12/2026",
+    "lectura": "2 min de lectura",
+    "titulo": "Prórroga clave para importadores MiPyME: extienden hasta junio de 2027 la excepción de percepciones de Ganancias e IVA",
+    "resumen": "A través de la RG 5943/2026, ARCA extendió hasta el 30 de junio de 2027 la suspensión de percepciones de Ganancias e IVA en importaciones para insumos productivos y bienes esenciales.",
+    "imagen": "assets/img/svc-asesoria.jpg",
+    "contenido": [
+      {
+        "tipo": "p",
+        "texto": "Si importás insumos para tu industria o bienes de primera necesidad bajo el segmento <strong>MiPyME</strong> con certificado vigente, prestá atención a esta novedad publicada por la Agencia de Recaudación y Control Aduanero (ARCA). Mediante la <strong>Resoluci&oacute;n General ARCA 5943/2026</strong>, el organismo oficializ&oacute; la pr&oacute;rroga de un beneficio financiero fundamental para cuidar el capital de trabajo de las peque&ntilde;as y medianas empresas argentinas."
+      },
+      {
+        "tipo": "p",
+        "texto": "La medida traslada el vencimiento que estaba previsto para fin de a&ntilde;o y asegura que la exenci&oacute;n de estos anticipos impositivos se mantenga firme durante la primera mitad del pr&oacute;ximo a&ntilde;o, aliviando de forma directa la caja de quienes operan en comercio exterior."
+      },
+      {
+        "tipo": "ul",
+        "items": [
+          "<strong>Insumos productivos MiPyME:</strong> Importaciones definitivas de materias primas y componentes requeridos por el sector productivo de micro, peque&ntilde;as y medianas empresas que cuenten con certificado vigente.",
+          "<strong>Bienes de primera necesidad:</strong> Operaciones de importaci&oacute;n de determinados productos esenciales alcanzados originalmente por el esquema de alivio fiscal.",
+          "<strong>Alivio financiero directo:</strong> Exclusi&oacute;n temporal de los reg&iacute;menes de percepci&oacute;n del Impuesto al Valor Agregado (IVA) e Impuesto a las Ganancias en el momento aduanero."
+        ]
+      },
+      {
+        "tipo": "p",
+        "texto": "El plazo de vigencia de las excepciones, que originalmente finalizaba el 31 de diciembre de 2026, fue extendido formalmente <strong>hasta el d&iacute;a 30 de junio de 2027</strong> inclusive. Esto significa que todas las destinaciones definitivas de importaci&oacute;n oficializadas dentro de ese per&iacute;odo continuar&aacute;n gozando del beneficio, siempre y cuando se cumplan los requisitos formales ante el organismo."
+      },
+      {
+        "tipo": "p",
+        "texto": "Planificar tus compras al exterior con este diferimiento impositivo te permite oxigenar los costos de nacionalizaci&oacute;n sin la presi&oacute;n financiera inmediata de las percepciones. Antes de oficializar tus próximos despachos, asegurate de tener al d&iacute;a tu <strong>Certificado MiPyME</strong> y revis&aacute; con tu despachante que los códigos NCM de tus insumos encuadren correctamente en el beneficio. Si ten&eacute;s dudas sobre c&oacute;mo impacta en tu estructura de costos, pasame los detalles de tu operaci&3oacute;n y lo analizamos juntos."
+      }
+    ]
+  },
+  {
     "slug": "rigi-adhesion-petroleo-gas-geopark-res-me-2201-2026",
     "categoria": "Normativa",
     "norma": "Res. ME 2201/2026",
