@@ -5,6 +5,50 @@
    ========================================================================== */
 window.SITE_NOVEDADES = [
   {
+    "slug": "decreto-1544-2026-cambios-ncm-aranceles-bit-bess-reintegros",
+    "categoria": "Normativa",
+    "norma": "Decreto 1544/2026",
+    "fecha": "29/12/2026",
+    "lectura": "2 min de lectura",
+    "titulo": "Modificaciones arancelarias y NCM: arancel 0% para sistemas de baterías BESS y cambios en reintegros",
+    "resumen": "El Gobierno oficializó modificaciones a la Nomenclatura Común del MERCOSUR, fijando un 0% de arancel a la importación de sistemas BESS con convertidores y actualizando posiciones textiles y reintegros.",
+    "imagen": "assets/img/svc-aduana.jpg",
+    "contenido": [
+      {
+        "tipo": "p",
+        "texto": "A través del <strong>Decreto 1544/2026</strong>, publicado en el Boletín Oficial, el Poder Ejecutivo incorporó al ordenamiento jurídico nacional diversas resoluciones aprobadas en el ámbito del MERCOSUR (Res. GMC 15/24, 17/25, 18/25 y 4/26) que introducen modificaciones directas en la Nomenclatura Común del MERCOSUR (N.C.M.), en la lista de Bienes de Informática y Telecomunicaciones (BIT) y en las excepciones de reintegros a la exportación."
+      },
+      {
+        "tipo": "h2",
+        "texto": "Arancel del 0% para sistemas de almacenamiento de energía (BESS)"
+      },
+      {
+        "tipo": "p",
+        "texto": "Una de las decisiones técnicas más relevantes para el sector industrial y energético es la inclusión de los <strong>Sistemas de Almacenamiento de Energía en Baterías (BESS)</strong> que incorporen Convertidores Estáticos (PCS) dentro del universo BIT. Al encuadrarlos en la posición arancelaria <strong>N.C.M. 8504.40.40</strong> del Anexo IV del Decreto 557/23, se les asigna una alícuota del <strong>0% en concepto de Derecho de Importación Extrazona (D.I.E.)</strong>, buscando impulsar proyectos de confiabilidad y almacenamiento eléctrico como la convocatoria AlmaSADI."
+      },
+      {
+        "tipo": "h2",
+        "texto": "Adecuaciones en la NCM y reintegros a la exportación"
+      },
+      {
+        "tipo": "ul",
+        "items": [
+          "<strong>Desglose arancelario en textiles:</strong> Para mantener la aplicación de los Derechos de Importación Extrazona del Decreto 236/25, se sustituye la posición N.C.M. 5903.90.00 por las subpartidas abiertas 5903.90.10 y 5903.90.90.",
+          "<strong>Ajuste en la lista de reintegros:</strong> Se modifica el Anexo XI (Lista de Excepciones sobre el Reintegro a la Exportación) del Decreto 557/23 para ajustar el tratamiento de la posición N.C.M. 0712.90.20 (en envases inmediatos de contenido neto inferior o igual a 2,5 kg, excepto ajo en polvo).",
+          "<strong>Armonización MERCOSUR:</strong> Se actualizan las tablas arancelarias nacionales para alinearlas de manera estricta con los acuerdos comerciales regionales vigentes."
+        ]
+      },
+      {
+        "tipo": "h2",
+        "texto": "Mi recomendación práctica"
+      },
+      {
+        "tipo": "p",
+        "texto": "Si importás equipamiento tecnológico o sistemas de conversión de energía, o si comercializás productos textiles o alimenticios alcanzados por los desgloses de la NCM, <strong>verificá con precisión la posición arancelaria y la alícuota aplicable</strong> antes de oficializar tus despachos de importación o permisos de embarque. Cualquier cambio en las aperturas o en los reintegros impacta directo en tu estructura de costos comex. Si tenés dudas sobre la clasificación de tu mercadería, escribime y revisamos tu caso puntual."
+      }
+    ]
+  },
+  {
     "slug": "prorroga-excepcion-percepciones-ganancias-iva-importacion-mipymes-rg-arca-5943-202",
     "categoria": "Normativa",
     "norma": "Res. Gral. ARCA 5943/2026",
