@@ -3,8 +3,8 @@
    Actualización automática diaria vía GitHub Actions.
    ========================================================================== */
 window.SITE_TC = {
-  fechaCorta: "30/12",
-  fechaCompleta: "30/12/2026",
+  fechaCorta: "31/12",
+  fechaCompleta: "31/12/2026",
   compra: "$1.621,00",
   venta: "$1.630,00",
   moneda: "Dólar Oficial (Aduana / BNA)",
